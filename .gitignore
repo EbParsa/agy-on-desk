@@ -1,0 +1,9 @@
+# Local release builds (upload dist/agy-mascot.zip to GitHub Releases)
+dist/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.bak
+*.tmp

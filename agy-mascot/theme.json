@@ -1,0 +1,258 @@
+{
+    "schemaVersion":  1,
+    "name":  "Antigravity Mascot",
+    "author":  "Mohammad Parsa",
+    "version":  "3.0.0",
+    "description":  "Full Cloudling-parity HD Google Antigravity mascot: 27 animated poses, screen-edge sticking miniMode, full sleep sequence, working/juggling tiers, idle reading, and drag reaction.",
+    "customization":  {
+                          "petTint":  false
+                      },
+    "viewBox":  {
+                    "x":  0,
+                    "y":  0,
+                    "width":  256,
+                    "height":  256
+                },
+    "layout":  {
+                   "contentBox":  {
+                                      "x":  40,
+                                      "y":  24,
+                                      "width":  176,
+                                      "height":  196
+                                  },
+                   "centerX":  128,
+                   "baselineY":  220,
+                   "visibleHeightRatio":  0.52,
+                   "baselineBottomRatio":  0.05
+               },
+    "eyeTracking":  {
+                        "enabled":  false,
+                        "states":  [
+
+                                   ]
+                    },
+    "roamFlipAssets":  true,
+    "sleepSequence":  {
+                          "mode":  "full"
+                      },
+    "states":  {
+                   "idle":  [
+                                "idle.apng"
+                            ],
+                   "roam":  [
+                                "roam.apng"
+                            ],
+                   "yawning":  [
+                                   "yawning.apng"
+                               ],
+                   "dozing":  [
+                                  "dozing.apng"
+                              ],
+                   "collapsing":  [
+                                      "collapsing.apng"
+                                  ],
+                   "thinking":  [
+                                    "thinking.apng"
+                                ],
+                   "working":  [
+                                   "working.apng"
+                               ],
+                   "juggling":  [
+                                    "juggling.apng"
+                                ],
+                   "sweeping":  [
+                                    "sweeping.apng"
+                                ],
+                   "carrying":  [
+                                    "carrying.apng"
+                                ],
+                   "attention":  [
+                                     "happy.apng"
+                                 ],
+                   "notification":  [
+                                        "notification.apng"
+                                    ],
+                   "error":  [
+                                 "error.apng"
+                             ],
+                   "waking":  [
+                                  "waking.apng"
+                              ],
+                   "sleeping":  [
+                                    "sleeping.apng"
+                                ]
+               },
+    "workingTiers":  [
+                         {
+                             "minSessions":  3,
+                             "file":  "building.apng"
+                         },
+                         {
+                             "minSessions":  2,
+                             "file":  "juggling.apng"
+                         },
+                         {
+                             "minSessions":  1,
+                             "file":  "working.apng"
+                         }
+                     ],
+    "jugglingTiers":  [
+                          {
+                              "minSessions":  2,
+                              "file":  "conducting.apng"
+                          },
+                          {
+                              "minSessions":  1,
+                              "file":  "juggling.apng"
+                          }
+                      ],
+    "idleAnimations":  [
+                           {
+                               "file":  "reading.apng",
+                               "duration":  6500
+                           }
+                       ],
+    "displayHintMap":  {
+                           "clawd-working-building.svg":  "building.apng",
+                           "clawd-working-typing.svg":  "working.apng",
+                           "clawd-headphones-groove.svg":  "juggling.apng",
+                           "clawd-working-juggling.svg":  "juggling.apng",
+                           "clawd-working-conducting.svg":  "conducting.apng",
+                           "clawd-working-thinking.svg":  "thinking.apng"
+                       },
+    "updateVisuals":  {
+                          "checking":  "thinking.apng"
+                      },
+    "timings":  {
+                    "minDisplay":  {
+                                       "attention":  1800,
+                                       "error":  2200,
+                                       "sweeping":  4000,
+                                       "notification":  1800,
+                                       "carrying":  3000,
+                                       "working":  150,
+                                       "thinking":  150
+                                   },
+                    "autoReturn":  {
+                                       "attention":  1800,
+                                       "error":  2200,
+                                       "sweeping":  300000,
+                                       "notification":  1800,
+                                       "carrying":  3000
+                                   },
+                    "dndSkipYawn":  true,
+                    "yawnDuration":  3200,
+                    "collapseDuration":  2400,
+                    "wakeDuration":  1800,
+                    "deepSleepTimeout":  600000,
+                    "mouseIdleTimeout":  20000,
+                    "mouseSleepTimeout":  60000
+                },
+    "hitBoxes":  {
+                     "default":  {
+                                     "x":  38,
+                                     "y":  26,
+                                     "w":  180,
+                                     "h":  196
+                                 },
+                     "sleeping":  {
+                                      "x":  30,
+                                      "y":  46,
+                                      "w":  196,
+                                      "h":  176
+                                  },
+                     "wide":  {
+                                  "x":  18,
+                                  "y":  14,
+                                  "w":  220,
+                                  "h":  212
+                              }
+                 },
+    "wideHitboxFiles":  [
+                            "error.apng",
+                            "notification.apng",
+                            "happy.apng",
+                            "juggling.apng",
+                            "building.apng",
+                            "conducting.apng",
+                            "sweeping.apng",
+                            "carrying.apng"
+                        ],
+    "sleepingHitboxFiles":  [
+                                "sleeping.apng",
+                                "collapsing.apng",
+                                "dozing.apng",
+                                "yawning.apng"
+                            ],
+    "reactions":  {
+                      "drag":  {
+                                   "file":  "drag.apng"
+                               },
+                      "clickLeft":  {
+                                        "file":  "happy.apng",
+                                        "duration":  1800
+                                    },
+                      "clickRight":  {
+                                         "file":  "happy.apng",
+                                         "duration":  1800
+                                     }
+                  },
+    "miniMode":  {
+                     "supported":  true,
+                     "flipAssets":  true,
+                     "offsetRatio":  0.42,
+                     "states":  {
+                                    "mini-idle":  [
+                                                      "mini-idle.apng"
+                                                  ],
+                                    "mini-alert":  [
+                                                       "mini-alert.apng"
+                                                   ],
+                                    "mini-happy":  [
+                                                       "mini-happy.apng"
+                                                   ],
+                                    "mini-enter":  [
+                                                       "mini-enter.apng"
+                                                   ],
+                                    "mini-peek":  [
+                                                      "mini-peek.apng"
+                                                  ],
+                                    "mini-working":  [
+                                                         "mini-working.apng"
+                                                     ],
+                                    "mini-crabwalk":  [
+                                                          "mini-crabwalk.apng"
+                                                      ],
+                                    "mini-enter-sleep":  [
+                                                             "mini-sleep.apng"
+                                                         ],
+                                    "mini-sleep":  [
+                                                       "mini-sleep.apng"
+                                                   ]
+                                },
+                     "timings":  {
+                                     "minDisplay":  {
+                                                        "mini-alert":  3500,
+                                                        "mini-happy":  3500,
+                                                        "mini-peek":  1500
+                                                    },
+                                     "autoReturn":  {
+                                                        "mini-alert":  3500,
+                                                        "mini-happy":  3500,
+                                                        "mini-peek":  1500
+                                                    }
+                                 },
+                     "glyphFlips":  {
+
+                                    }
+                 },
+    "objectScale":  {
+                        "widthRatio":  0.72,
+                        "heightRatio":  0.62,
+                        "imgWidthRatio":  0.74,
+                        "objBottom":  0.05,
+                        "imgBottom":  0.05,
+                        "offsetX":  0.14,
+                        "offsetY":  0.19
+                    }
+}
