@@ -17,28 +17,38 @@ An unofficial **Google Antigravity** desktop mascot theme & ultra-fast hook setu
 - **Cross-platform one-command installer** (`install.js`) for Windows, macOS, and Linux with automatic backups and `--uninstall`
 
 ![Mini edge-peeking and extra activity poses](docs/preview-extras-dark.png)
+*Preview of the 11 extra poses (the blue line represents the screen edge in mini mode; installed `mini-*.apng` assets are oriented to peek outward cleanly on both sides).*
 
 ## Prerequisites
 
-1. **[Clawd on Desk](https://github.com/rullerzhou-afk/clawd-on-desk)** installed (launch it once so it creates its prefs folder).
-   - Windows (WinGet):
+1. **[Clawd on Desk](https://github.com/rullerzhou-afk/clawd-on-desk)** installed — **launch it once and close it** so its settings folder is created.
+   - **Windows (WinGet):**
      ```powershell
      winget install --id rullerzhou-afk.clawd-on-desk --exact --source winget
      ```
-2. **Node.js** (for running `install.js` and the fast hook).
-3. **Google Antigravity** (App 2.0 or CLI `agy`).
+   - **macOS / Linux:** Download the latest release from [Clawd on Desk Releases](https://github.com/rullerzhou-afk/clawd-on-desk/releases).
+2. **Google Antigravity** (App 2.0 or CLI `agy`).
+3. **Node.js** *(only needed for Option A / the fast hook)*.
 
-## Quick Install
+## Install
 
-1. Close **Clawd on Desk** (so it doesn't overwrite prefs on exit).
-2. Clone this repo and run the installer:
+### Option A — Full Kit *(Recommended: theme + fast hook + safe defaults)*
+
+1. Make sure **Clawd on Desk is closed** (otherwise it may overwrite `clawd-prefs.json` when you quit it).
+2. Clone the repo and run the installer:
    ```bash
    git clone https://github.com/EbParsa/agy-on-desk.git
    cd agy-on-desk
    node install.js
    ```
 3. Open **Clawd on Desk**, then right-click the pet (or tray icon) → **Settings → Theme** → select **Antigravity Mascot**.
-4. Drag the pet to either screen edge to test peeking **mini mode**!
+4. Drag the pet to the left or right screen edge to test peeking **mini mode**!
+
+### Option B — Theme Only *(Easiest, no terminal needed)*
+
+1. Download **`agy-mascot.zip`** from the **[latest GitHub Release](https://github.com/EbParsa/agy-on-desk/releases/latest)**.
+2. Open **Clawd on Desk** → **Settings → Theme → Import** and select `agy-mascot.zip`.
+3. Open **Settings → AI Coding Tools** and enable **`Antigravity CLI`** *(works for Antigravity App 2.0 too)*.
 
 ### Installer Flags
 
@@ -49,21 +59,21 @@ An unofficial **Google Antigravity** desktop mascot theme & ultra-fast hook setu
 | `node install.js --no-prefs` | Installs theme + fast hook only (leaves `clawd-prefs.json` untouched) |
 | `node install.js --uninstall` | Removes the `agy-mascot` theme and deletes the `clawd` group from `hooks.json` |
 
-## Manual Install (Theme Only)
-
-1. Download **`agy-mascot.zip`** from the latest GitHub Release.
-2. In Clawd on Desk, open **Settings → Theme → Import** and select `agy-mascot.zip`.
-3. Enable **Antigravity CLI** under **Settings → AI Coding Tools** (it writes to `~/.gemini/config/hooks.json`, which Antigravity App 2.0 reads globally).
-
 ## How It Works with Antigravity App (2.0)
 
 Both **Antigravity App (2.0)** and **Antigravity CLI (`agy`)** read global lifecycle hooks from `~/.gemini/config/hooks.json`.
 
-- Clawd registers its integration under the name **`Antigravity CLI`** (`id: "antigravity-cli"`).
+- In Clawd's UI, this integration is listed as **`Antigravity CLI`** (`id: "antigravity-cli"`).
 - `install.js` wires `hooks/clawd-fast-hook.js` directly into `PreInvocation`, `PostToolUse` (`*`), `PostInvocation`, and `Stop` (leaving `PreToolUse` untouched so Antigravity's native permissions always work cleanly).
 - Every hook call fails open with a strict timeout, so Antigravity is never blocked even if Clawd on Desk is closed.
 
-> **Tip:** If you ever click **Reinstall/Repair** for Antigravity inside Clawd's Settings, Clawd will overwrite `hooks.json` with its slower default wrapper. Just re-run `node install.js` to restore the fast hook.
+## Troubleshooting
+
+- **I don't see "Antigravity" in Clawd's agents list:** Look for **`Antigravity CLI`** under **Settings → AI Coding Tools** — it handles Antigravity App (2.0) too.
+- **Pet isn't reacting:** Confirm **Antigravity CLI** is enabled in Clawd's settings, then restart Clawd on Desk.
+- **Pose changes feel slow again:** If you clicked **Reinstall/Repair** inside Clawd's Settings, it overwrites `hooks.json` with its slower default wrapper. Re-run `node install.js` to restore the fast hook.
+- **Pet doesn't stick to screen edges:** Enable **Edge Pinning** in Clawd's Settings (or re-run `node install.js` while Clawd is closed).
+- **Fullscreen games minimize on pose changes:** Turn **OFF** *Fullscreen Overlay* and *Flash Taskbar on Complete*, and turn **ON** *Fullscreen Auto-Hide* in Clawd's Settings.
 
 ## Uninstall
 
@@ -71,11 +81,11 @@ Both **Antigravity App (2.0)** and **Antigravity CLI (`agy`)** read global lifec
 node install.js --uninstall
 ```
 
-Backups of your original `hooks.json` and `clawd-prefs.json` are saved with a `.bak` extension before first modification.
+Original `hooks.json` and `clawd-prefs.json` files are backed up with a `.bak` extension before first modification.
 
 ## Releasing (Maintainers)
 
-GitHub Actions (`.github/workflows/release.yml`) automatically validates scripts/assets, packages `agy-mascot.zip`, and creates a GitHub Release whenever a push to `main` introduces a new `"version"` in `agy-mascot/theme.json`.
+GitHub Actions (`.github/workflows/release.yml`) automatically validates scripts/assets, packages `agy-mascot.zip`, and publishes a GitHub Release with release notes whenever a push to `main` introduces a new `"version"` in `agy-mascot/theme.json`.
 
 To cut a new release:
 1. Bump `"version"` in `agy-mascot/theme.json` (e.g., `1.0.0` → `1.1.0`).

@@ -69,12 +69,45 @@ jobs:
         run: |
           zip -r agy-mascot.zip agy-mascot/theme.json agy-mascot/assets
 
+      - name: Build release description
+        if: steps.meta.outputs.exists == 'false'
+        run: |
+          cat <<'EOF' > release-body.md
+          An unofficial **Google Antigravity** desktop mascot theme & ultra-fast hook setup for **[Clawd on Desk](https://github.com/rullerzhou-afk/clawd-on-desk)** — works with **Antigravity App (2.0)** and **Antigravity CLI (`agy`)** on **Windows, macOS, and Linux**.
+
+          ### Highlights
+          - **27 animated HD APNG poses** (`256×256` transparent, smooth Google mesh gradient, minimalist pill eyes & floating shadow)
+          - **Screen-edge sticking (`miniMode`)** — drag to the left or right screen edge for a cute peeking companion
+          - **Full Cloudling-tier behavior** — sleep sequence (`yawning` → `dozing` → `collapsing` → `sleeping` → `waking`), working/juggling tiers (`working` → `juggling` → `building` / `conducting`), `reading` idle activity, `sweeping`, `carrying`, `roam`, and `drag` reaction
+          - **Ultra-fast direct hook** — cuts pose-switch latency from ~3.2s down to ~5–22 ms (zero external deps, fail-open)
+          - **Fullscreen-safe defaults** — prevents pose changes from minimizing or stealing focus from fullscreen games
+
+          ### Quick Install
+          **Option A — Theme only (no terminal needed):**
+          1. Install **[Clawd on Desk](https://github.com/rullerzhou-afk/clawd-on-desk)** and download **`agy-mascot.zip`** below.
+          2. Open **Settings → Theme → Import** and select `agy-mascot.zip`.
+          3. Enable **Antigravity CLI** under **Settings → AI Coding Tools** (shares `~/.gemini/config/hooks.json` with Antigravity App 2.0).
+
+          **Option B — Full kit (theme + ultra-fast hook + safe fullscreen/edge defaults):**
+          ```bash
+          git clone https://github.com/EbParsa/agy-on-desk.git
+          cd agy-on-desk
+          node install.js
+          ```
+          *(Close Clawd on Desk before running `node install.js`, then reopen it and select **Antigravity Mascot** under **Settings → Theme**.)*
+
+          See the [README](https://github.com/EbParsa/agy-on-desk#readme) for flags (`--no-hook`, `--no-prefs`, `--uninstall`) and troubleshooting.
+
+          ---
+          EOF
+
       - name: Create GitHub Release
         if: steps.meta.outputs.exists == 'false'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: agy-on-desk ${{ steps.meta.outputs.tag }}
+          body_path: release-body.md
           generate_release_notes: true
           make_latest: "true"
           files: agy-mascot.zip
