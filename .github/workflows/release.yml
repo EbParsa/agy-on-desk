@@ -82,21 +82,21 @@ jobs:
           - **Ultra-fast direct hook** — cuts pose-switch latency from ~3.2s down to ~5–22 ms (zero external deps, fail-open)
           - **Fullscreen-safe defaults** — prevents pose changes from minimizing or stealing focus from fullscreen games
 
-          ### Quick Install
-          **Option A — Theme only (no terminal needed):**
-          1. Install **[Clawd on Desk](https://github.com/rullerzhou-afk/clawd-on-desk)** and download **`agy-mascot.zip`** below.
-          2. Open **Settings → Theme → Import** and select `agy-mascot.zip`.
-          3. Enable **Antigravity CLI** under **Settings → AI Coding Tools** (shares `~/.gemini/config/hooks.json` with Antigravity App 2.0).
-
-          **Option B — Full kit (theme + ultra-fast hook + safe fullscreen/edge defaults):**
-          ```bash
-          git clone https://github.com/EbParsa/agy-on-desk.git
-          cd agy-on-desk
-          node install.js
+          ### One-Line Install
+          **Windows (PowerShell):**
+          ```powershell
+          irm https://raw.githubusercontent.com/EbParsa/agy-on-desk/main/install.ps1 | iex
           ```
-          *(Close Clawd on Desk before running `node install.js`, then reopen it and select **Antigravity Mascot** under **Settings → Theme**.)*
 
-          See the [README](https://github.com/EbParsa/agy-on-desk#readme) for flags (`--no-hook`, `--no-prefs`, `--uninstall`) and troubleshooting.
+          **macOS / Linux:**
+          ```bash
+          curl -fsSL https://raw.githubusercontent.com/EbParsa/agy-on-desk/main/install.sh | sh
+          ```
+
+          Then open **Clawd on Desk** → **Settings → Theme** → select **Antigravity Mascot**.
+          *(Theme-only: download `agy-mascot.zip` below and import it via **Settings → Theme → Import**.)*
+
+          See the [README](https://github.com/EbParsa/agy-on-desk#readme) for flags and troubleshooting.
 
           ---
           EOF
