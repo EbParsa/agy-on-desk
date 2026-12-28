@@ -1,0 +1,82 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate scripts and theme assets
+        run: |
+          node --check install.js
+          node --check hooks/clawd-fast-hook.js
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const theme = JSON.parse(fs.readFileSync("agy-mascot/theme.json", "utf8"));
+            if (!theme.version) throw new Error("Missing version in agy-mascot/theme.json");
+            const assetsDir = path.join("agy-mascot", "assets");
+            const files = new Set(fs.readdirSync(assetsDir));
+            const refs = new Set();
+            for (const list of Object.values(theme.states || {})) {
+              for (const f of list) refs.add(f);
+            }
+            for (const item of [...(theme.workingTiers || []), ...(theme.jugglingTiers || []), ...(theme.idleAnimations || [])]) {
+              if (item && item.file) refs.add(item.file);
+            }
+            for (const r of Object.values(theme.reactions || {})) {
+              if (r && r.file) refs.add(r.file);
+            }
+            if (theme.miniMode && theme.miniMode.states) {
+              for (const list of Object.values(theme.miniMode.states)) {
+                for (const f of list) refs.add(f);
+              }
+            }
+            const missing = [...refs].filter((f) => !files.has(f));
+            if (missing.length) throw new Error("Missing assets: " + missing.join(", "));
+            console.log(`Validated v${theme.version} (${refs.size} referenced assets OK)`);
+          '
+
+      - name: Read version and check existing tag
+        id: meta
+        run: |
+          VERSION=$(node -p "require('./agy-mascot/theme.json').version")
+          TAG="v${VERSION}"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/${TAG}" >/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Tag ${TAG} already exists — skipping release."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "New version detected: ${TAG}"
+          fi
+
+      - name: Package agy-mascot.zip
+        if: steps.meta.outputs.exists == 'false'
+        run: |
+          zip -r agy-mascot.zip agy-mascot/theme.json agy-mascot/assets
+
+      - name: Create GitHub Release
+        if: steps.meta.outputs.exists == 'false'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: agy-on-desk ${{ steps.meta.outputs.tag }}
+          generate_release_notes: true
+          make_latest: "true"
+          files: agy-mascot.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

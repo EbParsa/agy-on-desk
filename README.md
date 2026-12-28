@@ -73,6 +73,14 @@ node install.js --uninstall
 
 Backups of your original `hooks.json` and `clawd-prefs.json` are saved with a `.bak` extension before first modification.
 
+## Releasing (Maintainers)
+
+GitHub Actions (`.github/workflows/release.yml`) automatically validates scripts/assets, packages `agy-mascot.zip`, and creates a GitHub Release whenever a push to `main` introduces a new `"version"` in `agy-mascot/theme.json`.
+
+To cut a new release:
+1. Bump `"version"` in `agy-mascot/theme.json` (e.g., `1.0.0` → `1.1.0`).
+2. Commit and push to `main`.
+
 ## Disclaimer
 
 This is an **unofficial community project** and is not affiliated with, sponsored by, or endorsed by Google. **Google Antigravity** and its logo are trademarks of Google LLC. Scripts and theme configuration are licensed under [MIT](LICENSE).
